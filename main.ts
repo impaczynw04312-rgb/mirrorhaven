@@ -1,26 +1,29 @@
 // Mirrorhaven — an original spot-the-difference game built for make.fun's
-// best-spot-the-difference-game contest. Twelve bright procedural postcard
+// best-spot-the-difference-game contest. Fifteen bright procedural postcard
 // scenes (Sunpetal Market, Kite Hill Fair, Lagoon Parade, Lemon Grove Line,
 // Bubble Reef, Candy Carnival, Pine Lake Camp, Rainbow Roofs, Saffron Dunes,
-// Mushroom Hollow, Snowcap Village, Autumn Orchard), each shown as twin
-// side-by-side postcards (ORIGINAL / TWIN plaques) that differ only by a
-// defined set of 9 mutations — 108 in all: colour swaps, missing/extra
-// objects, moved objects, sign text and number changes, pattern changes,
-// size changes and count changes. Click a difference on either postcard and
-// it is ringed with a check badge on both, under a big "Found n/9 - k remain"
-// counter with found pips and a still-hiding type tally (colour/missing/
-// extra/moved/sign/pattern/size/count). Campaign with stars and unlocks on a
-// scene map, Timed Rush chains, a date-seeded Daily Postcard and a no-clock
-// Relaxed mode; Gentle/Classic/Expert difficulty, per-scene par times, a
-// combo streak multiplier up to x5, a difference journal collecting every
-// find ever made (108 total) with per-kind mastery bars, timer with +3s find
-// bonuses, mistake ink blots with shake, a hint lantern that glows over a
-// broad region (never the exact spot), a mouse-follow magnifier lens,
-// pause/restart, 18 achievements, S/A/B/C results with stars and a ringed
+// Mushroom Hollow, Snowcap Village, Autumn Orchard, Sunset Vineyard, Steam
+// Train Viaduct, Aurora Ice Rink), each shown as twin side-by-side postcards
+// (ORIGINAL / TWIN plaques) that differ only by a defined set of 9 mutations
+// — 135 in all: colour swaps, missing/extra objects, moved objects, sign
+// text and number changes, pattern changes, size changes and count changes.
+// Click a difference on either postcard and it is ringed with a check badge
+// on both, under a big "Found n/9 - k remain" counter with found pips and a
+// still-hiding type tally (colour/missing/extra/moved/sign/pattern/size/
+// count). One difference each round is secretly golden (+250 points, +8s).
+// Campaign with stars and unlocks on a 15-scene map with per-scene journal
+// mastery stars, Timed Rush chains, a date-seeded Daily Postcard and a
+// no-clock Relaxed mode; Gentle/Classic/Expert difficulty, per-scene par
+// times, a combo streak multiplier up to x5, a difference journal collecting
+// every find ever made (135 total) with per-kind mastery bars, timer with
+// +3s find bonuses, mistake ink blots with shake, a hint lantern that glows
+// over a broad region (never the exact spot), a mouse-follow magnifier lens,
+// pause/restart, 24 achievements, S/A/B/C results with stars and a ringed
 // twin postcard, synthesized WebAudio, full keyboard play and a localStorage
-// save. Ambient animation (sun rays, clouds, kites, balloons, water, fish)
-// runs on one shared clock, so motion is identical in both panels and never
-// fakes a difference.
+// save. Ambient animation (sun rays, clouds, kites, balloons, water, fish,
+// grape vines, train steam and wheel spokes, aurora ribbons) runs on one
+// shared clock, so motion is identical in both panels and never fakes a
+// difference.
 // This entrypoint hands the static game/ folder in: it copies game/ and
 // screenshots/ to the output directory and writes dossier.json for the judge,
 // exactly as the kit below describes.
