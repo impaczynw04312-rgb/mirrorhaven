@@ -1,4 +1,4 @@
-// Mirrorhaven scenes: twelve bright procedural postcards, each painted twice.
+// Mirrorhaven scenes: fifteen bright procedural postcards, each painted twice.
 // The right panel differs ONLY by the scene's defined, active differences:
 // colour / missing / extra / moved / sign / pattern / size / count.
 // Coordinates are logical 560x400 per panel; painters scale to any rect.
@@ -51,6 +51,101 @@ camel(c,p){shadow(c,p.x,p.y+3,40*p.s,6);ell(c,p.x,p.y-42*p.s,38*p.s,20*p.s,p.c);
 scarecrow(c,p){line(c,p.x,p.y,p.x,p.y-78*p.s,'#7c4a21',5);line(c,p.x-34*p.s,p.y-58*p.s,p.x+34*p.s,p.y-58*p.s,'#7c4a21',5);c.fillStyle=p.c;rr(c,p.x-17*p.s,p.y-66*p.s,34*p.s,42*p.s,5);c.fill();if(p.pat==='dots'){circ(c,p.x-7*p.s,p.y-52*p.s,4*p.s,'#fff');circ(c,p.x+8*p.s,p.y-38*p.s,4*p.s,'#fff')}circ(c,p.x,p.y-80*p.s,14*p.s,'#ffe0b2');ell(c,p.x,p.y-90*p.s,22*p.s,6*p.s,'#e9c46a');rr(c,p.x-11*p.s,p.y-104*p.s,22*p.s,15*p.s,3);c.fillStyle='#e9c46a';c.fill();circ(c,p.x-5*p.s,p.y-81*p.s,2*p.s,'#222');circ(c,p.x+5*p.s,p.y-81*p.s,2*p.s,'#222');c.strokeStyle='#b5651d';c.beginPath();c.arc(p.x,p.y-76*p.s,6*p.s,0.2,2.9);c.stroke();[-34,34].forEach(dx=>{for(let i=0;i<3;i++)line(c,p.x+dx*p.s,p.y-58*p.s,p.x+(dx+(i-1)*5)*p.s,p.y-44*p.s,'#e9c46a',3)})},
 campfire(c,p,t){shadow(c,p.x,p.y+3,26*p.s,5);[-18,0,18].forEach(dx=>circ(c,p.x+dx*p.s,p.y-2*p.s,7*p.s,'#90a4ae'));line(c,p.x-20*p.s,p.y-4*p.s,p.x+18*p.s,p.y-12*p.s,'#7c4a21',6);line(c,p.x+20*p.s,p.y-4*p.s,p.x-18*p.s,p.y-12*p.s,'#96613a',6);const f=1+Math.sin(t*7+p.x)*0.12;poly(c,[[p.x-13*p.s,p.y-10*p.s],[p.x,p.y-44*p.s*f],[p.x+13*p.s,p.y-10*p.s]],'#ff7b00');poly(c,[[p.x-7*p.s,p.y-10*p.s],[p.x,p.y-32*p.s*f],[p.x+7*p.s,p.y-10*p.s]],'#ffd166')},
 person(c,p){shadow(c,p.x,p.y+2,14*p.s,4);line(c,p.x-5*p.s,p.y-24*p.s,p.x-7*p.s,p.y,'#335c67',6);line(c,p.x+5*p.s,p.y-24*p.s,p.x+8*p.s,p.y,'#335c67',6);c.fillStyle=p.c;rr(c,p.x-11*p.s,p.y-52*p.s,22*p.s,30*p.s,8);c.fill();circ(c,p.x,p.y-62*p.s,10*p.s,'#ffd9b3');c.beginPath();c.arc(p.x,p.y-64*p.s,10*p.s,Math.PI,0);c.fillStyle=p.c2;c.fill();line(c,p.x-10*p.s,p.y-46*p.s,p.x-20*p.s,p.y-30*p.s,'#ffd9b3',5);line(c,p.x+10*p.s,p.y-46*p.s,p.x+20*p.s,p.y-34*p.s,'#ffd9b3',5)},
+vine(c,p,t){const sway=Math.sin(t*1.6+p.x)*1.6;shadow(c,p.x,p.y+3,58*p.s,6);
+ [-52,0,52].forEach(dx=>line(c,p.x+dx*p.s,p.y,p.x+dx*p.s,p.y-66*p.s,'#7c4a21',5));
+ line(c,p.x-58*p.s,p.y-62*p.s,p.x+58*p.s,p.y-62*p.s,'#5a3a1a',3);line(c,p.x-58*p.s,p.y-40*p.s,p.x+58*p.s,p.y-40*p.s,'#5a3a1a',2.5);
+ for(let i=0;i<9;i++){const lx=p.x-52*p.s+i*13*p.s+sway,ly=p.y-(58+((i*29)%16))*p.s;
+  circ(c,lx,ly,11*p.s,i%2?p.c:'#38b24d');circ(c,lx-4*p.s,ly-4*p.s,4*p.s,'rgba(255,255,255,.35)')}
+ const n=p.n||6;for(let i=0;i<n;i++){const gx=p.x+(n===1?0:-44+i*(88/(n-1)))*p.s+sway,gy=p.y-46*p.s;
+  line(c,gx,gy-12*p.s,gx,gy-4*p.s,'#2a7a3b',3);
+  [[0,0],[-6,7],[6,7],[-3,14],[3,14],[0,21]].forEach(o=>{circ(c,gx+o[0]*p.s,gy+o[1]*p.s,5.2*p.s,p.c2);circ(c,gx+o[0]*p.s-1.6*p.s,gy+o[1]*p.s-1.6*p.s,1.6*p.s,'rgba(255,255,255,.75)')})}},
+viaduct(c,p){shadow(c,p.x,p.y+4,270,7);const x0=p.x-272,x1=p.x+272,top=p.y-98;
+ c.fillStyle=p.c;c.fillRect(x0,top,544,98);
+ c.strokeStyle='rgba(90,50,20,.35)';c.lineWidth=2;
+ for(let i=0;i<5;i++){c.beginPath();c.moveTo(x0,top+16+i*17);c.lineTo(x1,top+16+i*17);c.stroke()}
+ for(let i=0;i<7;i++){const ax=p.x-228+i*76;
+  c.beginPath();c.moveTo(ax-27,p.y);c.lineTo(ax-27,top+44);c.arc(ax,top+44,27,Math.PI,0);c.lineTo(ax+27,p.y);c.closePath();
+  c.fillStyle='#a7e08b';c.fill();c.save();c.clip();c.fillStyle='#7fdbff';c.fillRect(ax-27,p.y-26,54,26);
+  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.4;c.beginPath();c.arc(ax,p.y-12,11,Math.PI*1.08,Math.PI*1.92);c.stroke();c.restore();
+  c.strokeStyle=p.c2;c.lineWidth=5;c.beginPath();c.moveTo(ax-27,p.y);c.lineTo(ax-27,top+44);c.arc(ax,top+44,27,Math.PI,0);c.lineTo(ax+27,p.y);c.stroke()}
+ c.fillStyle=p.c2;c.fillRect(x0,top,544,12);
+ for(let i=0;i<18;i++)c.fillRect(x0+8+i*30,top-9,6,9);
+ c.fillStyle='#8d6e63';c.fillRect(x0,top-3,544,5)},
+train(c,p,t){const y=p.y;
+ for(let i=0;i<5;i++){const ph=((t*0.45+i/5)%1),sx=p.x-148*p.s-ph*64*p.s,sy=y-(86+ph*52)*p.s;
+  circ(c,sx,sy,(8+ph*15)*p.s,'rgba(255,255,255,'+(0.85-ph*0.6)+')')}
+ // carriages
+ [[-46,'#118ab2'],[72,'#06a77d']].forEach(([dx,col],ci)=>{
+  c.fillStyle=col;rr(c,p.x+dx*p.s,y-64*p.s,110*p.s,50*p.s,9);c.fill();
+  c.fillStyle='#5a3a1a';rr(c,p.x+(dx-4)*p.s,y-74*p.s,118*p.s,14*p.s,7);c.fill();
+  c.fillStyle=p.c2;c.fillRect(p.x+dx*p.s,y-30*p.s,110*p.s,8*p.s);
+  for(let i=0;i<3;i++){c.fillStyle='#dff6ff';rr(c,p.x+(dx+12+i*34)*p.s,y-56*p.s,24*p.s,20*p.s,4);c.fill();
+   circ(c,p.x+(dx+24+i*34)*p.s,y-46*p.s,5*p.s,PALETTE[(ci*3+i*4)%12])}
+  if(ci===0&&p.label){line(c,p.x+(dx+22)*p.s,y-72*p.s,p.x+(dx+22)*p.s,y-84*p.s,'#5a3a1a',4);
+   line(c,p.x+(dx+88)*p.s,y-72*p.s,p.x+(dx+88)*p.s,y-84*p.s,'#5a3a1a',4);
+   c.fillStyle='#fff8e1';rr(c,p.x+(dx+8)*p.s,y-104*p.s,94*p.s,21*p.s,5);c.fill();
+   c.strokeStyle='#5a3a1a';c.lineWidth=2.5;rr(c,p.x+(dx+8)*p.s,y-104*p.s,94*p.s,21*p.s,5);c.stroke();
+   txt(c,p.label,p.x+(dx+55)*p.s,y-93*p.s,13*p.s,'#6d3b12')}});
+ // locomotive
+ c.fillStyle=p.c;rr(c,p.x-188*p.s,y-52*p.s,128*p.s,38*p.s,10);c.fill();
+ c.fillStyle=p.c;rr(c,p.x-96*p.s,y-84*p.s,42*p.s,70*p.s,7);c.fill();
+ c.fillStyle='#5a3a1a';rr(c,p.x-102*p.s,y-92*p.s,54*p.s,12*p.s,6);c.fill();
+ c.fillStyle='#dff6ff';rr(c,p.x-88*p.s,y-76*p.s,26*p.s,24*p.s,4);c.fill();
+ circ(c,p.x-75*p.s,y-64*p.s,6*p.s,'#ffd9b3');
+ c.fillStyle='#335c67';c.fillRect(p.x-172*p.s,y-78*p.s,16*p.s,28*p.s);
+ poly(c,[[p.x-180*p.s,y-78*p.s],[p.x-148*p.s,y-78*p.s],[p.x-156*p.s,y-64*p.s],[p.x-172*p.s,y-64*p.s]],'#335c67');
+ circ(c,p.x-128*p.s,y-56*p.s,11*p.s,p.c2);circ(c,p.x-104*p.s,y-54*p.s,8*p.s,'#ffd166');
+ c.fillStyle=p.c2;c.fillRect(p.x-188*p.s,y-28*p.s,128*p.s,8*p.s);
+ poly(c,[[p.x-196*p.s,y-4*p.s],[p.x-172*p.s,y-30*p.s],[p.x-172*p.s,y-4*p.s]],'#8d6e63');
+ circ(c,p.x-190*p.s,y-40*p.s,6*p.s,'#ffe66d');
+ // wheels with rotating spokes
+ [[-164,15],[-118,15],[-76,12],[-16,12],[34,12],[102,12],[152,12]].forEach(([dx,r])=>{
+  circ(c,p.x+dx*p.s,y-r*p.s+2,r*p.s,'#263238');circ(c,p.x+dx*p.s,y-r*p.s+2,r*0.42*p.s,'#eceff1');
+  const a=t*3.2+dx;for(let i=0;i<3;i++){const ang=a+i*Math.PI/3;
+   line(c,p.x+dx*p.s-Math.cos(ang)*r*0.8*p.s,y-r*p.s+2-Math.sin(ang)*r*0.8*p.s,
+        p.x+dx*p.s+Math.cos(ang)*r*0.8*p.s,y-r*p.s+2+Math.sin(ang)*r*0.8*p.s,'#90a4ae',2.5)}});
+ line(c,p.x-196*p.s,y+3,p.x+196*p.s,y+3,'#78909c',3)},
+signal(c,p,t){shadow(c,p.x,p.y+3,16*p.s,4);line(c,p.x,p.y,p.x,p.y-86*p.s,'#455a64',6);
+ c.fillStyle='#263238';rr(c,p.x-13*p.s,p.y-112*p.s,26*p.s,44*p.s,7);c.fill();
+ const blink=Math.sin(t*2.4)>0;
+ circ(c,p.x,p.y-100*p.s,7.5*p.s,blink?p.c:'rgba(255,255,255,.25)');
+ circ(c,p.x,p.y-80*p.s,7.5*p.s,blink?'rgba(255,255,255,.25)':p.c2);
+ for(let i=0;i<4;i++)line(c,p.x-9*p.s,p.y-(14+i*16)*p.s,p.x+9*p.s,p.y-(14+i*16)*p.s,'#78909c',3)},
+skater(c,p,t){const bob=Math.abs(Math.sin(t*2.6+p.x))*3,y=p.y-bob,lean=Math.sin(t*2.6+p.x)*4;
+ shadow(c,p.x,p.y+4,30*p.s,5);
+ c.strokeStyle='rgba(120,190,230,.8)';c.lineWidth=2.5;
+ c.beginPath();c.arc(p.x-26*p.s,p.y+5,20*p.s,Math.PI*1.05,Math.PI*1.6);c.stroke();
+ // legs + skates
+ line(c,p.x-4*p.s,y-30*p.s,p.x-18*p.s,y-4*p.s,'#335c67',7);
+ line(c,p.x+5*p.s,y-30*p.s,p.x+22*p.s,y-12*p.s,'#335c67',7);
+ line(c,p.x-28*p.s,y-2*p.s,p.x-8*p.s,y-2*p.s,'#90a4ae',3.5);
+ line(c,p.x+14*p.s,y-9*p.s,p.x+32*p.s,y-9*p.s,'#90a4ae',3.5);
+ // coat skirt + torso
+ poly(c,[[p.x-17*p.s,y-30*p.s],[p.x+17*p.s,y-30*p.s],[p.x+10*p.s,y-58*p.s],[p.x-10*p.s,y-58*p.s]],p.c);
+ c.fillStyle=p.c;rr(c,p.x-12*p.s,y-72*p.s,24*p.s,26*p.s,8);c.fill();
+ circ(c,p.x,y-44*p.s,4*p.s,'#ffffff');circ(c,p.x,y-34*p.s,4*p.s,'#ffffff');
+ // arms
+ line(c,p.x-10*p.s,y-64*p.s,p.x-30*p.s,y-48*p.s+lean,'#ffd9b3',6);
+ line(c,p.x+10*p.s,y-64*p.s,p.x+30*p.s,y-76*p.s-lean,'#ffd9b3',6);
+ // head, hat, flowing scarf (c2)
+ circ(c,p.x,y-82*p.s,11*p.s,'#ffd9b3');
+ c.beginPath();c.arc(p.x,y-85*p.s,11*p.s,Math.PI,0);c.fillStyle=p.c;c.fill();
+ circ(c,p.x,y-97*p.s,4.5*p.s,'#ffffff');
+ c.strokeStyle=p.c2;c.lineCap='round';c.lineWidth=8*p.s;
+ c.beginPath();c.moveTo(p.x-6*p.s,y-72*p.s);
+ c.quadraticCurveTo(p.x-30*p.s,y-76*p.s+lean,p.x-44*p.s,y-62*p.s+lean*1.6);c.stroke();
+ rr(c,p.x-11*p.s,y-76*p.s,22*p.s,9*p.s,4);c.fillStyle=p.c2;c.fill()},
+igloo(c,p){shadow(c,p.x,p.y+3,58*p.s,6);
+ c.beginPath();c.arc(p.x,p.y,54*p.s,Math.PI,0);c.closePath();c.fillStyle=p.c;c.fill();
+ c.strokeStyle='rgba(110,170,210,.75)';c.lineWidth=2.5;
+ [38,24].forEach(r=>{c.beginPath();c.arc(p.x,p.y,r*p.s,Math.PI,0);c.stroke()});
+ for(let i=0;i<5;i++){const a=Math.PI+i*Math.PI/4;
+  line(c,p.x+Math.cos(a)*24*p.s,p.y+Math.sin(a)*24*p.s,p.x+Math.cos(a)*54*p.s,p.y+Math.sin(a)*54*p.s,'rgba(110,170,210,.6)',2.5)}
+ if(p.pat==='dots'){[[-34,-30],[-12,-46],[16,-42],[36,-24],[0,-22]].forEach(o=>circ(c,p.x+o[0]*p.s,p.y+o[1]*p.s,5.5*p.s,'#f15bb5'))}
+ c.fillStyle=p.c2;rr(c,p.x-15*p.s,p.y-34*p.s,30*p.s,34*p.s,13);c.fill();
+ c.fillStyle='#123a5c';rr(c,p.x-9*p.s,p.y-27*p.s,18*p.s,27*p.s,8);c.fill();
+ line(c,p.x,p.y-54*p.s,p.x,p.y-72*p.s,'#78909c',3);
+ poly(c,[[p.x,p.y-72*p.s],[p.x+20*p.s,p.y-66*p.s],[p.x,p.y-60*p.s]],'#ef476f')},
 };
 
 // ---------- background ----------
@@ -58,11 +153,25 @@ function background(c,sc,t){
   const g=c.createLinearGradient(0,0,0,400);g.addColorStop(0,sc.sky[0]);g.addColorStop(1,sc.sky[1]);
   c.fillStyle=g;c.fillRect(0,0,560,400);
   const R=rng(sc.seed);
-  if(sc.far!=='reef'){
-    // sun + rays
-    c.save();c.translate(sc.sunX||492,58);c.rotate(t*0.05);c.fillStyle='rgba(255,209,102,.5)';
+  if(sc.aurora){
+    // night sky: seeded stars, a crescent moon and slow aurora ribbons
+    // (one shared clock, identical in both panels)
+    for(let i=0;i<90;i++){const sx=R()*560,sy=R()*210;
+      circ(c,sx,sy,0.8+R()*1.7,'rgba(255,255,255,'+(0.35+0.55*Math.abs(Math.sin(t*1.3+i)))+')')}
+    circ(c,492,62,26,'#fff6d8');circ(c,504,54,22,sc.sky[0]);
+    [['rgba(64,255,170,.34)',52,26],['rgba(120,220,255,.28)',86,20],['rgba(240,140,255,.22)',118,16]].forEach(([col,y0,amp],band)=>{
+      c.beginPath();
+      for(let x=-10;x<=570;x+=14){const y=y0+Math.sin(x/95+t*0.55+band*1.7)*amp+Math.sin(x/41-t*0.3+band)*7;
+        x===-10?c.moveTo(x,y):c.lineTo(x,y)}
+      for(let x=570;x>=-10;x-=14){const y=y0+34+band*8+Math.sin(x/95+t*0.55+band*1.7)*amp+Math.sin(x/41-t*0.3+band)*7;
+        c.lineTo(x,y)}
+      c.closePath();c.fillStyle=col;c.fill()});
+  }else if(sc.far!=='reef'){
+    // sun + rays (sunY lets a scene hang a low sunset sun)
+    const sunY=sc.sunY||58;
+    c.save();c.translate(sc.sunX||492,sunY);c.rotate(t*0.05);c.fillStyle='rgba(255,209,102,.5)';
     for(let i=0;i<8;i++){c.rotate(Math.PI/4);poly(c,[[0,-52],[7,-34],[-7,-34]],'rgba(255,209,102,.55)')}c.restore();
-    circ(c,sc.sunX||492,58,30,'#ffd93b');circ(c,sc.sunX||492,58,24,'#ffe873');
+    circ(c,sc.sunX||492,sunY,30,'#ffd93b');circ(c,sc.sunX||492,sunY,24,'#ffe873');
     // clouds (shared clock: identical in both panels)
     for(let i=0;i<5;i++){const cx=((R()*620+t*(4+i))%640)-40,cy=34+R()*78,s=0.7+R()*0.7;
       ell(c,cx,cy,34*s,15*s,'rgba(255,255,255,.92)');ell(c,cx-22*s,cy+5*s,22*s,11*s,'rgba(255,255,255,.92)');ell(c,cx+24*s,cy+5*s,24*s,12*s,'rgba(255,255,255,.92)')}
@@ -158,6 +267,15 @@ export const SCENES=[
 {id:'orchard',name:'Autumn Orchard',sub:'Apple trees, a scarecrow & harvest crates',par:175,seed:127,sky:['#ffb26b','#fff3d6'],far:'hills',farCol:'#f2a65a',midCol:'#e07a5f',treeCol:'#c1443c',ground:'#e9c46a',ground2:'#dfb354',path:'#f7e3a1',bunting:true,scatter:'leaves',sunX:70,
  props:[P('tree',92,350,1.25,'#e07a1f','#e63946',{n:9}),P('tree',252,332,1.15,'#d1495b','#ffd166',{n:8}),P('tree',420,346,1.2,'#f2a65a','#e63946',{n:9}),P('house',520,330,0.95,'#b5651d','#ffe8cc'),P('scarecrow',176,392,1.1,'#4361ee'),P('sign',330,396,0.9,'#b5651d','',{label:'APPLE 6'}),P('crate',110,404,1,'#e63946','#ffd166',{n:6}),P('crate',268,404,0.95,'#ff9f1c','#e63946',{n:5}),P('crate',452,404,0.95,'#ffd166','#e07a1f',{n:5}),P('dog',376,404,0.9,'#c98a4b','#ffffff'),P('barrel',216,404,0.9,'#9b5de5'),P('person',492,400,0.9,'#06a77d','#ffd166'),P('bird',330,120,1.05,'#4361ee','#ffd166'),P('flower',56,404,1,'#ef476f','#fff'),P('bench',330,352,0.9,'#7c4a21')],
  diffs:[D('count','Apples on the left tree',92,288,52,{p:0,n:2}),D('colour','Middle tree turns green',252,276,50,{p:1,c:'#38b24d'}),D('missing','Right apple tree gone',420,286,52,{p:2,hide:true}),D('pattern','Scarecrow shirt spots',176,340,44,{p:4,pat:'dots'}),D('sign','Apple sign price',330,354,38,{p:5,label:'APPLE 9'}),D('count','Apples in the first crate',110,376,36,{p:6,n:2}),D('moved','Harvest barrel rolls right',245,384,40,{p:10,dx:58}),D('extra','A cat under the tree',150,404,34,{extra:P('cat',150,404,0.9,'#ff9f1c')}),D('colour','Barn roof turns teal',520,268,44,{p:3,c:'#00a8a8'})]},
+{id:'vineyard',name:'Sunset Vineyard',sub:'Grape rows, harvest barrels & a very low sun',par:180,seed:131,sky:['#ff9a5c','#ffe3b3'],far:'hills',farCol:'#c97b8a',midCol:'#7fb069',treeCol:'#2a7a3b',ground:'#a7c957',ground2:'#8fb84a',path:'#f2d492',bunting:true,scatter:'flowers',sunX:492,sunY:86,
+ props:[P('house',78,318,1,'#b5651d','#ffe8cc'),P('windmill',500,314,0.9,'#ef476f','#fff7e0'),P('vine',196,356,1.1,'#2a9d5f','#9b5de5',{n:6}),P('vine',356,366,1.15,'#2a9d5f','#4361ee',{n:7}),P('sign',282,372,0.95,'#7b2d8b','',{label:'VINE 6'}),P('barrel',120,398,1,'#9b5de5'),P('crate',470,402,1,'#9b5de5','#4361ee',{n:6}),P('cat',250,404,1.05,'#ff9f1c'),P('person',316,404,0.95,'#4361ee','#22223b'),P('flower',424,404,1.6,'#ffd93b','#7c4a21'),P('lamp',36,384,0.95,'#ffe66d'),P('dog',536,404,0.9,'#c98a4b','#ffffff'),P('bird',392,150,1,'#ef476f','#ffd166'),P('flower',60,404,1,'#f15bb5','#ffffff')],
+ diffs:[D('colour','Barn roof turns teal',78,252,48,{p:0,c:'#00a8a8'}),D('count','Grape bunches on the left vine',196,314,58,{p:2,n:2}),D('colour','Blue grapes turn pink',356,320,60,{p:3,c2:'#f15bb5'}),D('sign','Vine sign number',282,326,40,{p:4,label:'VINE 9'}),D('pattern','Harvest barrel gains spots',120,378,34,{p:5,pat:'dots'}),D('missing','Vineyard cat vanishes',250,382,38,{p:7,hide:true}),D('extra','A green bird joins the sunset',150,118,40,{extra:P('bird',150,118,1.15,'#06d6a0','#ffd166')}),D('moved','Grape picker strolls right',345,372,62,{p:8,dx:58}),D('size','Sunflower grows tall',424,352,54,{p:9,scale:1.55})]},
+{id:'viaduct',name:'Steam Train Viaduct',sub:'A little express, seven arches & picnic stalls',par:185,seed:139,sky:['#38b6ff','#e3f7ff'],far:'hills',farCol:'#7ed491',midCol:'#57cc7a',treeCol:'#1f9d55',ground:'#69d67c',ground2:'#57c96b',path:'#e8d8a8',scatter:'grass',sunX:70,
+ props:[P('viaduct',280,356,1,'#d9a05b','#a9713f'),P('train',280,256,1,'#e63946','#ffd166',{label:'EXPRESS 7'}),P('signal',536,356,0.95,'#e63946','#06d6a0'),P('pine',52,386,1,'#1b7a43','#2a9d5f'),P('pine',512,392,0.85,'#2a9d5f','#57cc7a'),P('stall',356,404,1,'#ff7b00','#ffffff',{label:'TICKETS 4',n:5}),P('crate',150,404,0.95,'#ef476f','#ffd166',{n:5}),P('crate',452,404,0.9,'#06d6a0','#ffd166',{n:5}),P('person',250,404,0.9,'#9b5de5','#ffd166'),P('dog',96,404,0.9,'#f4f1de','#e07a5f'),P('lamp',196,398,0.9,'#ffe66d'),P('bird',150,96,1,'#118ab2','#ffffff'),P('flower',300,404,1.1,'#f15bb5','#ffd166')],
+ diffs:[D('colour','Locomotive turns teal',162,214,90,{p:1,c:'#00a8a8'}),D('sign','Express number changes',289,162,50,{p:1,label:'EXPRESS 3'}),D('missing','Signal post vanishes',536,303,58,{p:2,hide:true}),D('extra','A balloon over the valley',462,104,52,{extra:P('balloon',462,104,0.8,'#f15bb5','#ffd166')}),D('size','Left pine grows',52,322,72,{p:3,scale:1.35}),D('moved','Luggage crate slides right',178,384,58,{p:6,dx:56}),D('count','Apples in the right crate',452,376,36,{p:7,n:1}),D('pattern','Ticket stall awning spots',356,352,50,{p:5,pat:'dots'}),D('colour','Purple coat turns orange',250,374,40,{p:8,c:'#ff7b00'})]},
+{id:'aurora',name:'Aurora Ice Rink',sub:'Skaters, an igloo & ribbons of polar light',par:180,seed:149,sky:['#123a6d','#3a7ca5'],far:'mountains',aurora:true,farCol:'#1d5c73',midCol:'#2a7f8f',treeCol:'#14532d',ground:'#eaf6ff',ground2:'#d6ecff',water:'#aee7ff',bunting:true,scatter:'snow',
+ props:[P('igloo',92,348,1.05,'#ffffff','#bde0fe'),P('skater',204,396,1.1,'#ef476f','#ffd166'),P('skater',368,402,1,'#118ab2','#ffffff'),P('snowman',292,404,0.9,'#9b5de5'),P('sign',468,398,0.9,'#0077b6','',{label:'RINK 8'}),P('pine',532,372,1,'#14532d','#2a9d5f'),P('crate',150,404,0.9,'#ef476f','#ffd166',{n:5}),P('flagpole',36,392,0.95,'#ef476f'),P('tent',452,356,0.9,'#9b5de5','#ffd166'),P('lamp',500,404,0.9,'#ffe66d'),P('dog',410,404,0.85,'#f4f1de','#e07a5f'),P('bird',150,128,0.95,'#ffd166','#ef476f'),P('pine',24,356,0.7,'#14532d','#2a9d5f')],
+ diffs:[D('pattern','Igloo gains pink spots',92,318,48,{p:0,pat:'dots'}),D('colour','Gold scarf turns teal',186,322,42,{p:1,c2:'#00a8a8'}),D('missing','Blue skater glides away',368,354,56,{p:2,hide:true}),D('moved','Snowman slides right',319,370,64,{p:3,dx:54}),D('sign','Rink sign number',468,352,38,{p:4,label:'RINK 3'}),D('extra','A cat on the ice',64,384,38,{extra:P('cat',64,404,0.95,'#33334d')}),D('size','Right pine grows',532,308,76,{p:5,scale:1.35}),D('count','Apples in the crate',150,376,36,{p:6,n:1}),D('colour','Red flag turns gold',54,314,36,{p:7,c:'#ffd93b'})]},
 ];
 export const TOTAL_DIFFS=SCENES.reduce((n,s)=>n+s.diffs.length,0);
 
@@ -171,7 +289,7 @@ export function paintScene(c,sc,x,y,w,h,side,active,t){
     let q=p;
     if(side===1&&active){sc.diffs.forEach((d,di)=>{if(active.has(di)&&d.p===i){
       q=Object.assign({},q);if(d.hide)q._hide=true;
-      if(d.c)q.c=d.c;if(d.c2)q.c2=d.c2;if(d.label)q.label=d.label;if(d.pat)q.pat=d.pat;
+      if(d.c)q.c=d.c;if(d.c2)q.c2=d.c2;if(d.kind==='sign'&&d.label)q.label=d.label;if(d.pat)q.pat=d.pat;
       if(d.n!==undefined)q.n=d.n;if(d.hour!==undefined)q.hour=d.hour;
       if(d.dx)q.x+=d.dx;if(d.dy)q.y+=d.dy;if(d.scale)q.s*=d.scale;}})}
     if(!q._hide)list.push(q);
