@@ -14,6 +14,7 @@ export const sfx={
   tick(){tone(990,now(),0.05,'square',0.04)},
   win(){unlock();[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,now()+i*0.11,0.42,'triangle',0.17))},
   lose(){unlock();[392,349,311,262].forEach((f,i)=>tone(f,now()+i*0.16,0.4,'triangle',0.14))},
+  flicker(){unlock();[1320,880,1320,880].forEach((f,i)=>tone(f,now()+i*0.09,0.09,'square',0.05))},
   pop(){unlock();tone(420,now(),0.12,'sine',0.14,840)},
 };
 export function startPad(){if(!ensure()||padNodes)return;const g=ctx.createGain();g.gain.value=0.028;g.connect(master);const os=[261.6,329.6,392].map(f=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start();return o});padNodes={g,os}}
